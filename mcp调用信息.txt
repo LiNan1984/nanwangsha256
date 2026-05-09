@@ -1,0 +1,318 @@
+Mcp调用配置：
+##curl -X POST http://172.16.148.147:32208/mcp-servers/nwfw/mcp   -H "Content-Type: application/json"   -d '{
+    "jsonrpc": "2.0",
+    "id": 2,
+    "method": "tools/list",
+    "params": {}
+  }'
+
+{
+    "jsonrpc": "2.0",
+    "id": 2,
+    "result": {
+        "nextCursor": "",
+        "tools": [
+            {
+                "description": "一键停电报障(95598受理平台)",
+                "inputSchema": {
+                    "properties": {
+                        "acptChannel": {
+                            "default": "",
+                            "description": "受理渠道 03：客服网站 05：掌上营业厅 06：微信 27：支付宝",
+                            "type": "string"
+                        },
+                        "areaCode": {
+                            "default": "",
+                            "description": "用户所在地区编码",
+                            "type": "string"
+                        },
+                        "callContent": {
+                            "default": "",
+                            "description": "报障信息/诉求内容",
+                            "type": "string"
+                        },
+                        "contactContent": {
+                            "default": "",
+                            "description": "联系内容",
+                            "type": "string"
+                        },
+                        "contactModeCode": {
+                            "default": "",
+                            "description": "联系方式 1：电话 2：手机",
+                            "type": "string"
+                        },
+                        "contacts": {
+                            "default": "",
+                            "description": "联系人",
+                            "type": "string"
+                        },
+                        "coordinateGridId": {
+                            "default": "",
+                            "description": "打点信息/坐标网格id",
+                            "type": "string"
+                        },
+                        "currentStage": {
+                            "default": "",
+                            "description": "派工环节 1：业务处理 2：地市分派",
+                            "type": "string"
+                        },
+                        "custNumber": {
+                            "default": "",
+                            "description": "用户ID",
+                            "type": "string"
+                        },
+                        "elecAddr": {
+                            "default": "",
+                            "description": "用电地址",
+                            "type": "string"
+                        },
+                        "elecCustNo": {
+                            "default": "",
+                            "description": "用户编号",
+                            "type": "string"
+                        },
+                        "enclosure": {
+                            "default": "",
+                            "description": "附件标识，以KHSQ-FJ01开头，保证唯一",
+                            "type": "string"
+                        },
+                        "gisNo": {
+                            "default": "",
+                            "description": "GISID",
+                            "type": "string"
+                        },
+                        "lat": {
+                            "default": "",
+                            "description": "纬度（保障地区是广州：必填）",
+                            "type": "string"
+                        },
+                        "lng": {
+                            "default": "",
+                            "description": "经度（保障地区是广州：必填）",
+                            "type": "string"
+                        },
+                        "pfEventIdNo": {
+                            "default": "",
+                            "description": "停电事件id",
+                            "type": "string"
+                        },
+                        "pfKeepTime": {
+                            "default": "",
+                            "description": "停电时间，格式：2025-03-31 23:23:23，默认取当前时间",
+                            "type": "string"
+                        },
+                        "sex": {
+                            "default": "",
+                            "description": "性别 1：男 2：女 3：无法确",
+                            "type": "string"
+                        },
+                        "supplyOrgCode": {
+                            "default": "",
+                            "description": "供电单位编码，目标环节传入地市分派时，供电单位传入地市局编码",
+                            "type": "string"
+                        },
+                        "wechatAcct": {
+                            "default": "",
+                            "description": "微信号码，传入对应渠道号码",
+                            "type": "string"
+                        }
+                    },
+                    "required": ["acptChannel"],
+                    "type": "object"
+                },
+                "name": "saServWoInf/faultReportWo"
+            },
+            {
+                "description": "根据手机号查询绑定列表(用户中心)",
+                "inputSchema": {
+                    "properties": {
+                        "mobilePhone": {
+                            "default": "",
+                            "description": "手机号",
+                            "type": "string"
+                        }
+                    },
+                    "required": ["mobilePhone"],
+                    "type": "object"
+                },
+                "name": "eleCustNumber/queryBindListByPhone"
+            },
+            {
+                "description": "查询用户信息(用户中心)",
+                "inputSchema": {
+                    "properties": {
+                        "mobilePhone": {
+                            "default": "",
+                            "description": "手机号",
+                            "type": "string"
+                        },
+                        "openId": {
+                            "default": "",
+                            "description": "openId",
+                            "type": "string"
+                        },
+                        "unionId": {
+                            "default": "",
+                            "description": "unionId",
+                            "type": "string"
+                        },
+                        "userId": {
+                            "default": "",
+                            "description": "用户ID",
+                            "type": "string"
+                        }
+                    },
+                    "type": "object"
+                },
+                "name": "accountmanage/queryPersonalInfo"
+            }
+        ]
+    }
+}
+
+
+
+
+1、查询用户信息
+# curl -X POST http://172.16.148.147:32208/mcp-servers/nwfw/mcp   -H "Content-Type: application/json"   -d '{
+    "jsonrpc": "2.0",
+    "id": 3,
+    "method": "tools/call",
+    "params": {
+      "name": "accountmanage/queryPersonalInfo",
+      "arguments": {
+        "mobilePhone": "18520702365"
+      }
+    }
+  }'
+{"jsonrpc": "2.0","id":3,"result":{"content":[{"text":"{\"sta\":\"00\",\"message\":\"success\",\"data\":{\"custNumber\":\"NW00000005660550\",\"nickname\":\"18520702365\
+",\"userName\":\"王磊\",\"avatar\":\"lnLxsoKI\",\"sex\":\"1\",\"email\":\"790517410@qq.com\",\"mobilePhone\":\"18520702365\",\"contactName\":null,\"isIdentityVerified\"
+:\"1\",\"acctIdExtra\":null,\"isSetPassword\":\"2\",\"unionId\":null,\"userId\":\"2088802728481075\",\"wechatNickname\":\"微信用户\",\"alipayNickname\":null,\"wechatAva
+tar\":\"https://thirdwx.qlogo.cn/mmopen/vi_32/POgEwh4mIHO4nibH0KlMECNjjGxQUq24ZEaGT4poC6icRiccVGKSyXwibcPq4BWmiaIGuG1icwxaQX6grC9VemZoJ8rg/132\",\"alipayAvatar\":null,\
+"desc\":null,\"province\":null,\"city\":null,\"county\":null,\"defaultAreaCode\":\"080000\",\"provinceName\":\"广东省\",\"cityName\":\"广州市\",\"countyName\":null,\"au
+thTime\":null,\"areaCode\":\"080000\",\"recommendEle\":null,\"invitationStatus\":\"01\",\"regTime\":\"2023-07-21 10:00:00\",\"regAreaCode\":\"070100\",\"regAreaCodeStat
+us\":\"1\",\"createTime\":\"2022-12-09 14:21:46\",\"oneId\":\"IC318778973571713433661\",\"ossId\":\"Z2RfeXhfdXMvc2RrL29zc0ZpbGUveGMvNDM5YmEzMWI3MWIwNGIyYmE2N2RhMTU4MjVj
+OGNlYzUvSlBH\"}}","type":"text"}],"isError":false}}
+[root@95598-01.novalocal /][m1]
+
+
+
+2、根据电话查询用电户号：
+{
+  "mobilePhone": "18520702365"
+}
+返回：
+3.1	eleCustNumber	用电户号	string
+3.2	eleCustName	用电户名称	string
+3.3	eleAddress	用电户地址	string
+3.4	areaCode	地区编码	string
+3.5	eleType	用电类型	string
+3.6	supplyUnit	供电单位编码	string
+3.7	voltageGrade	电压等级	string
+3.8	meaMethodOfMeaPoint	计量方式	string
+3.9	custNumber	用户编号	string
+{
+    "sta": "00",
+    "message": "success",
+    "data": [
+        {
+            "custNumber": "08009934901",
+            "eleCustNumber": "0800120130236863",
+            "eleCustName": "*运*（*伏*站*",
+            "eleAddress": "*东*广*市*埔*布*新*三*8*",
+            "areaCode": "080000",
+            "supplyUnit": "08001210",
+            "eleType": "900",
+            "voltageGrade": "03",
+            "meaMethodOfMeaPoint": "3"
+        },
+        {
+            "custNumber": "08003766715",
+            "eleCustNumber": "0800120128325027",
+            "eleCustName": "*阳*华*光*电*）",
+            "eleAddress": "*东*广*市*埔*永*街*元*1*2*",
+            "areaCode": "080000",
+            "supplyUnit": "08001210",
+            "eleType": "900",
+            "voltageGrade": "03",
+            "meaMethodOfMeaPoint": "3"
+        }
+    ]
+}
+
+
+3、一键报障工单接口
+接口编码：	
+接口名称：	服务受理应用一键报障工单
+接口说明：	
+接口提供者：	服务受理应用系统
+技术类型：	Restful
+请求类型：	Post
+请求路径：	svr-accept-interface/saServWoInf/faultReportWo 
+备注：	
+请求数据
+请求参数说明：
+序号	参数名	参数类型	是否必须	参数长度	默认值	备注
+1	acptChannel	String	是	8		受理渠道
+03：客服网站
+05：掌上营业厅
+06：微信
+27：支付宝
+2	supplyOrgCode	String	是	8		供电单位编码，目标环节传入地市分派时，供电单位传入地市局编码。
+3	elecAddr	String	是	128		用电地址
+4	sex	String	是	8	3	性别
+1：男
+2：女
+3：无法确定
+5	contacts	String	是	128		联系人
+6	contactModeCode	String	是	8		联系方式
+1：电话
+2：手机
+7	contactContent	String	是	32		联系内容
+8	callContent	String	是	256	报障信息	诉求内容
+9	coordinateGridId	String	否	60	打点信息	坐标网格id
+10	lng	String	保障地区是广州：必填；
+保障地区不是广州：非必填	32		经度
+11	lat	String	保障地区是广州：必填；
+保障地区不是广州：非必填	32		维度
+12	pfEventIdNo	String	否	64		停电事件id
+13	elecCustNo	String	否	20		用户编号
+14	gisNo	String	否	32		GISID
+15	pfKeepTime	String	否	20	默认取当前时间	停电时间
+格式：2025-03-31 23:23:23
+16	areaCode	String	是	8	用户所在地区编码	地区编码
+17	wechatAcct	String	否	60	传入对应渠道号码	微信号码
+18	enclosure	String	是	32		附件标识
+工作单标识（此字段南网在线生成，需要保证此字段数据的唯一性，以KHSQ-FJ01开头，如KHSQ-FJ01-1111111111111111）此接口与https://……/api/svr-serviceaccept-view/appealComParam/saveAppeal共用一个规则生成附件标识，注意不要生成重复的
+19	currentStage	String	是	8		派工环节
+1：业务处理
+2：地市分派
+19	custNumber	String	是	64		用户ID
+
+响应数据
+序号	参数名称	类型	是否必须	备注
+1	code	String	是	响应编码
+1:成功；
+0:失败；
+-1001：XXX不能为空
+-1005：受理未查询到供电单位编码
+-1006：接收对象查询失败
+-1007：客户诉求信息保存失败
+-1008：工单答复联系人保存失败
+-1009：关联用户保存失败
+-1010：抢修附加信息保存失败
+-1011：接口调用记录保存失败
+
+2	msg	String	是	1:成功；
+0:失败原因；
+-1001：非空字段不能为空值
+-1005：受理不未查询到供电单位编码请检查
+-1006：接收对象查询失败
+-1007：客户诉求/渠道诉求保/客服工单信息存失败
+-1008：工单答复联系人保存失败
+-1009：关联用户保存失败
+-1010：抢修附加信息保存失败
+-1011：接口调用记录保存失败
+3	error	String	否	错误信息
+4	data	String	否	工单编号
+
